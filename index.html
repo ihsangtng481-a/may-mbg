@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Untuk Kamu 🌸</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ============================================
+     LOADING SCREEN
+     ============================================ -->
+<div id="loading">
+  <div class="loading-ring-outer">
+    <div class="loading-ring-pulse"></div>
+    <div class="loading-ring-pulse"></div>
+    <div class="loading-ring-pulse"></div>
+    <div class="loading-ring-spin"></div>
+    <div class="loading-ring-center"></div>
+  </div>
+  <div class="load-txt-wrap">
+    <div class="load-percent" id="loadPercent">0%</div>
+    <div class="load-bar-track">
+      <div class="load-bar-fill" id="loadBar"></div>
+    </div>
+    <p class="load-txt">Memuat kenangan...</p>
+  </div>
+</div>
+
+<!-- ============================================
+     CONTENT (tersembunyi sampai loading selesai)
+     ============================================ -->
+<div id="content" class="hidden">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content" data-aos="fade-up">
+      <p class="hero-eyebrow">Sebuah ruang kecil untukmu</p>
+      <h1 class="hero-title">
+        <span class="static-text">Untuk </span><span
+          class="typed-name"
+          id="typedName"
+        ></span><span class="typing-cursor"></span>
+      </h1>
+      <p class="hero-sub">Karena beberapa hal terlalu indah untuk hanya disimpan dalam ingatan.</p>
+      <div class="hero-line"></div>
+    </div>
+  </section>
+
+  <!-- MUSIC PLAYER — iOS Style -->
+  <section class="section container" data-aos="fade-up">
+    <p class="sec-label">Lagu Fafoit Mu</p>
+    <h2 class="sec-title">Our Song</h2>
+    <div class="music-card">
+      <div class="music-card-blur"></div>
+
+      <div class="music-artwork">
+        <img id="musicCover" src="" alt="cover">
+      </div>
+
+      <div class="music-info">
+        <p class="music-label" id="musicLabel"></p>
+        <h3 class="music-title" id="musicTitle"></h3>
+        <p class="music-artist" id="musicArtist"></p>
+      </div>
+
+      <div class="music-progress">
+        <div class="progress-bar" id="progressBar" onclick="seekMusic(event)">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-times">
+          <span id="currentTime">0:00</span>
+          <span id="totalTime">0:00</span>
+        </div>
+      </div>
+
+      <div class="music-controls">
+        <button class="ctrl-btn" onclick="document.getElementById('music').currentTime -= 10">⏮</button>
+        <button class="ctrl-play" id="playBtn" onclick="toggleMusic()">▶</button>
+        <button class="ctrl-btn" onclick="document.getElementById('music').currentTime += 10">⏭</button>
+      </div>
+
+      <div class="music-vol">
+        <span>🔈</span>
+        <div class="vol-bar"><div class="vol-fill"></div></div>
+        <span>🔊</span>
+      </div>
+
+      <audio
+        id="music"
+        onended="resetMusic()"
+        ontimeupdate="updateProgress()"
+        onloadedmetadata="updateTotal()"
+      ></audio>
+    </div>
+  </section>
+
+  <!-- SURAT KECIL -->
+  <section class="section container" data-aos="fade-up">
+    <div style="max-width:620px;margin:0 auto;text-align:center">
+      <p class="sec-label">Surat Kecil</p>
+      <h2 class="sec-title">Untukmu</h2>
+      <p style="font-family:'Playfair Display',serif;font-style:italic;font-size:17px;line-height:2;color:rgba(255,255,255,.7)">
+        Di antara banyaknya hari yang berlalu,<br>
+        ada beberapa momen yang selalu ingin kusimpan.<br>
+        Mungkin sederhana, tetapi cukup berarti<br>
+        untuk dikenang selamanya.
+      </p>
+    </div>
+  </section>
+
+  <!-- GALERI FOTO — Diisi otomatis oleh JS dari CONFIG.fotos -->
+  <section class="section container" data-aos="fade-up">
+    <p class="sec-label">Galeri Kenangan</p>
+    <h2 class="sec-title">Momen Kita</h2>
+    <div class="photos-grid" id="photosGrid">
+      <!-- foto di-render otomatis oleh renderPhotos() di main.js -->
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="section container" data-aos="fade-up">
+    <p class="sec-label">Perjalanan Kita</p>
+    <h2 class="sec-title">Timeline</h2>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-date">Awal</p>
+        <h3 class="tl-title">Pertama Bertemu</h3>
+        <p class="tl-desc">Momen ketika dunia terasa sedikit berbeda. Seperti ada sesuatu yang berubah, tapi tak tahu apa.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-date">Perlahan</p>
+        <h3 class="tl-title">Mulai Dekat</h3>
+        <p class="tl-desc">Pesan demi pesan, cerita demi cerita. Tanpa sadar, kamu sudah jadi bagian dari hariku.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-date">Bersama</p>
+        <h3 class="tl-title">Banyak Cerita</h3>
+        <p class="tl-desc">Ada tawa, ada haru, ada momen yang tak terduga. Semuanya indah karena kamu ada di sana.</p>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <p class="tl-date">Sekarang</p>
+        <h3 class="tl-title">Kenangan yang Tersimpan</h3>
+        <p class="tl-desc">Semua terukir rapi di sini. Untuk diingat ketika rindu datang tanpa permisi.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- KATA-KATA -->
+  <section class="section container" data-aos="fade-up">
+    <p class="sec-label" style="text-align:center">Yang Ingin Kuucapkan</p>
+    <h2 class="sec-title" style="text-align:center">Kata-Kata</h2>
+    <div class="quotes-wrap">
+
+      <div class="quote-card" data-aos="fade-left">
+        <p class="quote-text">Aku tidak pernah tahu bahwa kehadiran seseorang bisa membuat perbedaan sebesar ini. Tapi kamu membuktikannya, setiap hari tanpa kamu sadari.</p>
+        <p class="quote-attr">— Untukmu</p>
+      </div>
+
+      <div class="quote-card" data-aos="fade-right">
+        <p class="quote-text">Ada hal-hal yang sulit diungkapkan dengan kata-kata. Maka kubuat tempat ini — supaya kamu bisa merasakannya sendiri.</p>
+        <p class="quote-attr">— Dari hati yang diam</p>
+      </div>
+
+      <div class="quote-card" data-aos="fade-left">
+        <p class="quote-text">Kalau bisa memilih satu kenangan untuk diputar ulang selamanya, aku akan memilih momen saat pertama kali aku benar-benar melihatmu.</p>
+        <p class="quote-attr">— Selalu</p>
+      </div>
+
+      <div class="quote-card" data-aos="fade-right">
+        <p class="quote-text">Dunia terus bergerak cepat, tapi aku selalu menemukan cara untuk berhenti sejenak dan bersyukur — karena kamu ada.</p>
+        <p class="quote-attr">— Setiap malam</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FINAL QUESTION -->
+  <section class="final-section" id="finalSection">
+    <div class="final-card" data-aos="fade-up">
+      <p class="sec-label" style="margin-bottom:20px">Pertanyaan Terakhir</p>
+      <h2 class="final-q">
+        Maukah kamu jadi <em>alasan</em> aku tersenyum setiap harinya?
+      </h2>
+      <div class="final-btns" id="finalBtns">
+        <button class="btn-no" id="btnNo" onmouseover="runAway()" ontouchstart="runAway()">
+          Tidak 🙈
+        </button>
+        <button class="btn-yes" onclick="sayYes()">
+          Iya, mau! 💕
+        </button>
+      </div>
+      <div class="final-response" id="finalResponse">
+        Yayyy~! 🎉 Kamu sudah membuat hariku sempurna.<br>
+        <span style="font-size:15px;color:rgba(255,255,255,.5)">Terima kasih sudah ada. ❤️</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PUZZLE GAME — Ganti Footer -->
+  <section class="section container puzzle-section" data-aos="fade-up">
+    <p class="sec-label" style="text-align:center">Mini Game Terakhir</p>
+    <h2 class="sec-title" style="text-align:center">Susun lah foto nya 🧩</h2>
+    <p class="puzzle-hint">Susun potongan puzzle untuk mengungkap pesan rahasia untukmu~</p>
+
+    <div class="puzzle-wrap">
+      <div class="puzzle-preview-wrap">
+        <p class="puzzle-preview-label">Preview</p>
+        <canvas id="puzzlePreview" width="120" height="120"></canvas>
+      </div>
+      <div class="puzzle-board" id="puzzleBoard"></div>
+    </div>
+
+    <div class="puzzle-moves">Langkah: <span id="puzzleMoves">0</span></div>
+    <button class="puzzle-reset-btn" onclick="resetPuzzle()">🔀 Acak Ulang</button>
+
+    <div class="puzzle-win" id="puzzleWin">
+      <div class="puzzle-win-inner">
+        <div class="puzzle-win-emoji">🎉</div>
+        <h3 class="puzzle-win-title">Yeay, kamu berhasil!</h3>
+        <p class="puzzle-win-msg">Seperti puzzle ini, kamu melengkapi hidupku. ❤️</p>
+        <canvas id="puzzleComplete" width="240" height="240" style="border-radius:16px;margin-top:16px"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p class="footer-title">"Terima kasih sudah menjadi bagian dari cerita ini."</p>
+    <p class="footer-sub" style="margin-top:30px;font-size:11px">Made with ❤️ just for you</p>
+  </footer>
+
+</div><!-- /#content -->
+
+<script src="js/main.js"></script>
+</body>
+</html>
